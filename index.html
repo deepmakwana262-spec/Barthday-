@@ -27,7 +27,6 @@
     cursor: none;
   }
 
-  /* Custom Cursor */
   .cursor {
     position: fixed;
     width: 12px; height: 12px;
@@ -50,7 +49,6 @@
     transition: transform 0.25s ease, width 0.3s, height 0.3s;
   }
 
-  /* Canvas for particles */
   #bgCanvas {
     position: fixed;
     top: 0; left: 0;
@@ -59,7 +57,6 @@
     pointer-events: none;
   }
 
-  /* Main wrapper */
   .scene {
     position: relative;
     z-index: 1;
@@ -71,7 +68,7 @@
     overflow: hidden;
   }
 
-  /* ── HERO SECTION ── */
+  /* ── HERO ── */
   .hero {
     position: relative;
     text-align: center;
@@ -157,7 +154,7 @@
   .cake-wrapper {
     margin: 52px auto 0;
     opacity: 0;
-    animation: fadeSlideUp 1s ease 0.9s forwards;
+    animation: fadeSlideUp 1s ease 0.9s forwards, float 4s ease-in-out 2s infinite;
   }
 
   .cake-svg {
@@ -165,7 +162,6 @@
     filter: drop-shadow(0 20px 60px rgba(245,200,66,0.25));
   }
 
-  /* Candle flame flicker */
   .flame { transform-origin: 50% 100%; animation: flicker 1.2s ease-in-out infinite alternate; }
   .flame2 { animation-delay: 0.4s; animation-duration: 0.9s; }
   .flame3 { animation-delay: 0.7s; animation-duration: 1.4s; }
@@ -175,14 +171,12 @@
     100% { transform: scaleY(0.9) scaleX(1.1) rotate(-1deg); opacity: 1; }
   }
 
-  /* Cake float */
-  .cake-wrapper { animation: fadeSlideUp 1s ease 0.9s forwards, float 4s ease-in-out 2s infinite; }
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-14px); }
   }
 
-  /* ── RIBBON DIVIDER ── */
+  /* ── RIBBON ── */
   .ribbon {
     display: flex;
     align-items: center;
@@ -200,7 +194,7 @@
     box-shadow: 0 0 18px var(--gold);
   }
 
-  /* ── MESSAGE CARDS ── */
+  /* ── CARDS ── */
   .cards {
     display: flex;
     gap: 20px;
@@ -224,9 +218,9 @@
     transition: transform 0.4s ease, border-color 0.3s, background 0.3s, box-shadow 0.3s;
   }
   .card.visible { animation: fadeSlideUp 0.7s ease forwards; }
-  .card:nth-child(1) { animation-delay: 1.4s; }
-  .card:nth-child(2) { animation-delay: 1.6s; }
-  .card:nth-child(3) { animation-delay: 1.8s; }
+  .card:nth-child(1) { animation: fadeSlideUp 0.7s ease 1.4s forwards; }
+  .card:nth-child(2) { animation: fadeSlideUp 0.7s ease 1.6s forwards; }
+  .card:nth-child(3) { animation: fadeSlideUp 0.7s ease 1.8s forwards; }
   .card:hover {
     transform: translateY(-8px) scale(1.02);
     border-color: rgba(245,200,66,0.3);
@@ -248,7 +242,7 @@
     line-height: 1.7;
   }
 
-  /* ── BIG MESSAGE ── */
+  /* ── MESSAGE ── */
   .message-section {
     padding: 20px 40px 60px;
     text-align: center;
@@ -277,7 +271,7 @@
   .message-quote::before { top: -20px; left: -10px; }
   .message-quote::after { content: '"'; bottom: -50px; right: -10px; }
 
-  /* ── CONFETTI BURST BTN ── */
+  /* ── BUTTON ── */
   .burst-btn {
     display: inline-flex;
     align-items: center;
@@ -302,15 +296,128 @@
   }
   .burst-btn:active { transform: scale(0.97); }
 
+  /* ── WISHES SECTION (NEW) ── */
+  .wishes-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 70px auto 0;
+    width: min(700px, 90vw);
+    opacity: 0;
+    animation: fadeSlideUp 0.8s ease 2.3s forwards;
+  }
+  .wishes-divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(201,167,255,0.3), transparent); }
+  .wishes-divider-star {
+    font-size: 0.7rem;
+    color: rgba(201,167,255,0.5);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .wishes-by {
+    text-align: center;
+    padding: 36px 40px 16px;
+    opacity: 0;
+    animation: fadeSlideUp 0.9s ease 2.5s forwards;
+  }
+
+  .wishes-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+
+  .wishes-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,167,255,0.15);
+    border-radius: 100px;
+    padding: 14px 28px 14px 16px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    text-decoration: none;
+    cursor: none;
+  }
+  .wishes-card:hover {
+    border-color: rgba(201,167,255,0.4);
+    background: rgba(201,167,255,0.07);
+    transform: scale(1.04);
+  }
+
+  .wishes-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c9a7ff 0%, #ff6b8a 50%, #f5c842 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .wishes-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .wishes-info { text-align: left; }
+  .wishes-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+  .wishes-handle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: rgba(201,167,255,0.65);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  .wishes-ig-icon {
+    width: 12px; height: 12px;
+    opacity: 0.7;
+  }
+
+  .wishes-heart {
+    margin-left: 4px;
+    font-size: 1.1rem;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    56% { transform: scale(1); }
+  }
+
   /* ── FOOTER ── */
   .footer {
-    padding: 20px;
+    padding: 28px 20px 32px;
     text-align: center;
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.18);
-    letter-spacing: 0.1em;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 0.12em;
     opacity: 0;
-    animation: fadeSlideUp 0.8s ease 2.4s forwards;
+    animation: fadeSlideUp 0.8s ease 2.8s forwards;
   }
 
   /* ── KEYFRAMES ── */
@@ -319,7 +426,6 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* Confetti canvas */
   #confettiCanvas {
     position: fixed;
     top: 0; left: 0;
@@ -328,18 +434,15 @@
     z-index: 100;
   }
 
-  /* Shooting star */
   .star-shoot {
     position: fixed;
-    width: 2px;
-    height: 2px;
+    width: 2px; height: 2px;
     border-radius: 50%;
     background: #fff;
     pointer-events: none;
     z-index: 2;
   }
 
-  /* Glow orbs background */
   .orb {
     position: fixed;
     border-radius: 50%;
@@ -354,6 +457,64 @@
   @keyframes orbDrift1 { to { transform: translate(60px, 80px); } }
   @keyframes orbDrift2 { to { transform: translate(-50px, -60px); } }
   @keyframes orbDrift3 { to { transform: translate(-60%, -40%); opacity: 0.08; } }
+
+  /* ── MUSIC PLAYER (NEW) ── */
+  .music-player {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(13,10,26,0.85);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 100px;
+    padding: 10px 18px 10px 12px;
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    animation: fadeSlideUp 0.8s ease 3s forwards;
+    transition: border-color 0.3s;
+  }
+  .music-player:hover { border-color: rgba(245,200,66,0.45); }
+  .music-toggle {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--peach));
+    border: none;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .music-toggle:hover { transform: scale(1.1); }
+  .music-info { line-height: 1.2; }
+  .music-title { font-size: 0.72rem; font-weight: 500; color: rgba(255,255,255,0.8); }
+  .music-sub { font-size: 0.65rem; color: rgba(255,255,255,0.35); letter-spacing: 0.05em; }
+  .music-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+  .bar {
+    width: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: barBounce 0.8s ease-in-out infinite alternate;
+  }
+  .bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+  .bar:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+  .bar:nth-child(3) { height: 8px; animation-delay: 0.3s; }
+  .bar:nth-child(4) { height: 14px; animation-delay: 0.1s; }
+  .bar.paused { animation-play-state: paused; }
+  @keyframes barBounce {
+    from { transform: scaleY(0.3); }
+    to { transform: scaleY(1); }
+  }
 </style>
 </head>
 <body>
@@ -361,7 +522,6 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- Glow orbs -->
 <div class="orb orb1"></div>
 <div class="orb orb2"></div>
 <div class="orb orb3"></div>
@@ -369,9 +529,24 @@
 <canvas id="bgCanvas"></canvas>
 <canvas id="confettiCanvas"></canvas>
 
+<!-- Music player widget -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" title="Toggle ambient music">🎵</button>
+  <div class="music-info">
+    <div class="music-title">Birthday Vibes ✨</div>
+    <div class="music-sub">Ambient · Celebrating Drashti</div>
+  </div>
+  <div class="music-bars" id="musicBars">
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+    <div class="bar paused"></div>
+  </div>
+</div>
+
 <div class="scene">
   <div class="hero">
-    <div class="date-badge">✦ May 1st, 2026 ✦</div>
+    <div class="date-badge">✦ May 2nd, 2026 ✦</div>
     <h1 class="hero-title">
       <span class="happy">Happy</span>
       <span class="birthday">Birthday,</span>
@@ -381,24 +556,16 @@
 
     <div class="cake-wrapper">
       <svg class="cake-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
-        <!-- Plate -->
         <ellipse cx="160" cy="250" rx="135" ry="14" fill="rgba(245,200,66,0.15)" />
-        <!-- Cake bottom layer -->
         <rect x="40" y="178" width="240" height="68" rx="14" fill="#c0392b"/>
         <rect x="40" y="178" width="240" height="20" rx="14" fill="#e74c3c"/>
-        <!-- Frosting drips bottom -->
         <path d="M60 178 Q70 162 80 178 Q90 162 100 178 Q110 162 120 178 Q130 162 140 178 Q150 162 160 178 Q170 162 180 178 Q190 162 200 178 Q210 162 220 178 Q230 162 240 178 Q250 162 260 178" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-        <!-- Cake middle layer -->
         <rect x="60" y="120" width="200" height="62" rx="12" fill="#8e44ad"/>
         <rect x="60" y="120" width="200" height="18" rx="12" fill="#9b59b6"/>
-        <!-- Frosting drips middle -->
         <path d="M78 120 Q88 106 98 120 Q108 106 118 120 Q128 106 138 120 Q148 106 158 120 Q168 106 178 120 Q188 106 198 120 Q208 106 218 120 Q228 106 238 120" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- Cake top layer -->
         <rect x="90" y="72" width="140" height="52" rx="10" fill="#2980b9"/>
         <rect x="90" y="72" width="140" height="16" rx="10" fill="#3498db"/>
-        <!-- Frosting drips top -->
         <path d="M100 72 Q110 60 120 72 Q130 60 140 72 Q150 60 160 72 Q170 60 180 72 Q190 60 200 72 Q210 60 220 72" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        <!-- Sprinkles on layers -->
         <circle cx="80" cy="205" r="3" fill="#f5c842"/>
         <circle cx="100" cy="198" r="2.5" fill="#7fffd4"/>
         <circle cx="140" cy="210" r="2" fill="#ff6b8a"/>
@@ -412,11 +579,9 @@
         <circle cx="120" cy="96" r="2" fill="#ff6b8a"/>
         <circle cx="160" cy="90" r="2.5" fill="#7fffd4"/>
         <circle cx="200" cy="96" r="2" fill="#f5c842"/>
-        <!-- Candles -->
         <rect x="120" y="50" width="10" height="26" rx="5" fill="#f5c842"/>
         <rect x="155" y="44" width="10" height="32" rx="5" fill="#ff6b8a"/>
         <rect x="190" y="48" width="10" height="28" rx="5" fill="#7fffd4"/>
-        <!-- Flames -->
         <g class="flame">
           <ellipse cx="125" cy="48" rx="7" ry="10" fill="#ffdb4f" opacity="0.85"/>
           <ellipse cx="125" cy="50" rx="4" ry="6" fill="#ff9500"/>
@@ -432,7 +597,6 @@
           <ellipse cx="195" cy="47" rx="4" ry="6" fill="#ff9500"/>
           <ellipse cx="195" cy="50" rx="2" ry="3" fill="#fff" opacity="0.7"/>
         </g>
-        <!-- Stars decoration -->
         <text x="42" y="168" font-size="14" fill="#f5c842" opacity="0.7">✦</text>
         <text x="265" y="165" font-size="14" fill="#ff6b8a" opacity="0.7">✦</text>
         <text x="25" y="130" font-size="10" fill="#c9a7ff" opacity="0.5">✦</text>
@@ -474,11 +638,37 @@
     </button>
   </div>
 
-  <div class="footer">MADE WITH ♥ &nbsp;·&nbsp; MAY 1ST 2026</div>
+  <!-- WISHES BY SECTION -->
+  <div class="wishes-divider">
+    <div class="wishes-divider-line"></div>
+    <div class="wishes-divider-star">with love</div>
+    <div class="wishes-divider-line"></div>
+  </div>
+
+  <div class="wishes-by">
+    <p class="wishes-label">These wishes are sent by</p>
+    <a href="https://www.instagram.com/deep_2622009/" target="_blank" class="wishes-card" id="igLink">
+      <div class="wishes-avatar">D</div>
+      <div class="wishes-info">
+        <div class="wishes-name">Deep Makwana</div>
+        <div class="wishes-handle">
+          <svg class="wishes-ig-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+          @deep_2622009
+        </div>
+      </div>
+      <div class="wishes-heart">💜</div>
+    </a>
+  </div>
+
+  <div class="footer">MADE WITH ♥ &nbsp;·&nbsp; MAY 2026 &nbsp;·&nbsp; FOR DRASHTI</div>
 </div>
 
 <script>
-  /* ── Cursor ── */
+  /* Cursor */
   const cursor = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
   let mx = -100, my = -100, rx = -100, ry = -100;
@@ -490,14 +680,11 @@
     requestAnimationFrame(animCursor);
   })();
 
-  /* ── BG Particle Stars ── */
+  /* BG Stars */
   const bgC = document.getElementById('bgCanvas');
   const bgCtx = bgC.getContext('2d');
   let W, H, stars = [];
-  function resizeBg() {
-    W = bgC.width = window.innerWidth;
-    H = bgC.height = window.innerHeight;
-  }
+  function resizeBg() { W = bgC.width = window.innerWidth; H = bgC.height = window.innerHeight; }
   resizeBg(); window.addEventListener('resize', resizeBg);
   for (let i = 0; i < 160; i++) {
     stars.push({ x: Math.random()*2000-1000, y: Math.random()*2000-1000,
@@ -521,12 +708,11 @@
   }
   drawBg();
 
-  /* ── Confetti ── */
+  /* Confetti */
   const confC = document.getElementById('confettiCanvas');
   const confCtx = confC.getContext('2d');
   confC.width = window.innerWidth; confC.height = window.innerHeight;
   window.addEventListener('resize', () => { confC.width = window.innerWidth; confC.height = window.innerHeight; });
-
   let pieces = [];
   const COLORS = ['#f5c842','#ff6b8a','#c9a7ff','#7fffd4','#ffb347','#fff','#ff9500'];
   function spawnConfetti() {
@@ -544,7 +730,7 @@
   let confRunning = false;
   function animConf() {
     confCtx.clearRect(0, 0, confC.width, confC.height);
-    pieces.forEach((p, i) => {
+    pieces.forEach(p => {
       p.x += p.vx; p.y += p.vy; p.rot += p.rotV;
       p.vy += 0.06; p.life -= 0.004; p.alpha = p.life;
       confCtx.save();
@@ -552,7 +738,8 @@
       confCtx.translate(p.x, p.y); confCtx.rotate(p.rot);
       confCtx.fillStyle = p.color;
       confCtx.beginPath();
-      confCtx.roundRect(-p.w/2, -p.h/2, p.w, p.h, 2);
+      if (confCtx.roundRect) confCtx.roundRect(-p.w/2, -p.h/2, p.w, p.h, 2);
+      else { confCtx.rect(-p.w/2, -p.h/2, p.w, p.h); }
       confCtx.fill();
       confCtx.restore();
     });
@@ -562,28 +749,20 @@
   }
 
   document.getElementById('burstBtn').addEventListener('click', () => {
-    confRunning = true;
-    spawnConfetti();
-    animConf();
-    // second wave
+    confRunning = true; spawnConfetti(); animConf();
     setTimeout(spawnConfetti, 400);
     setTimeout(spawnConfetti, 800);
   });
 
-  /* ── Auto confetti on load ── */
-  setTimeout(() => {
-    confRunning = true;
-    spawnConfetti();
-    animConf();
-  }, 2200);
+  /* Auto confetti */
+  setTimeout(() => { confRunning = true; spawnConfetti(); animConf(); }, 2200);
 
-  /* ── Shooting stars ── */
+  /* Shooting stars */
   function shootStar() {
     const el = document.createElement('div');
     el.className = 'star-shoot';
-    const startX = Math.random() * window.innerWidth;
-    const startY = Math.random() * window.innerHeight * 0.5;
-    el.style.left = startX + 'px'; el.style.top = startY + 'px';
+    el.style.left = Math.random() * window.innerWidth + 'px';
+    el.style.top = Math.random() * window.innerHeight * 0.5 + 'px';
     el.style.boxShadow = '0 0 6px 1px rgba(255,255,255,0.8)';
     document.body.appendChild(el);
     const angle = Math.random() * 30 + 20;
@@ -598,6 +777,18 @@
   }
   setInterval(shootStar, 2500);
   setTimeout(shootStar, 1000);
+
+  /* Music toggle (visual only) */
+  let playing = false;
+  const bars = document.querySelectorAll('.bar');
+  document.getElementById('musicToggle').addEventListener('click', () => {
+    playing = !playing;
+    bars.forEach(b => b.classList.toggle('paused', !playing));
+    document.getElementById('musicToggle').textContent = playing ? '⏸' : '🎵';
+  });
+
+  /* IG link cursor fix */
+  document.getElementById('igLink').style.cursor = 'none';
 </script>
 </body>
 </html>
